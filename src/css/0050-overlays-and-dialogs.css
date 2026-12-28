@@ -1,0 +1,142 @@
+/* Overlays, sheets, dialogs, the form, the install steps and the toast */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 18, 14, 0.5);
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet {
+  background: var(--paper);
+  width: 100%;
+  max-width: 720px;
+  max-height: 92%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 20px 20px 0 0;
+  padding: 18px max(18px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px))
+    max(18px, env(safe-area-inset-left, 0px));
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+}
+.sheet h3 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 26px;
+  margin: 0;
+  line-height: 1.12;
+}
+.dialog {
+  max-width: 560px;
+}
+@media (min-width: 640px) {
+  .overlay {
+    align-items: center;
+  }
+  .sheet {
+    border-radius: 20px;
+  }
+}
+.dialog .row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+.dialog .row .btn {
+  flex: 1;
+}
+.round {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.close {
+  font-size: 22px;
+  line-height: 1;
+}
+/* adding a prayer */
+.field {
+  display: block;
+  margin-top: 12px;
+}
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 10px 12px;
+  min-height: 48px;
+  font-size: 17px;
+}
+.field textarea {
+  resize: vertical;
+}
+.hint {
+  margin: 6px 0 0;
+  line-height: 1.4;
+}
+.form-err {
+  font-family: var(--f-ui);
+  font-size: 14px;
+  color: var(--rubric);
+  margin: 10px 0 0;
+  min-height: 20px;
+}
+/* installing */
+.install-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: st;
+}
+.install-steps li {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  counter-increment: st;
+}
+.install-steps li::before {
+  content: counter(st);
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-family: var(--f-ui);
+  font-size: 13px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+.install-steps svg {
+  vertical-align: -3px;
+  color: var(--deep);
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px)); /* above the Previous and Next buttons */
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--f-ui);
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  z-index: 60;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}

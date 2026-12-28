@@ -1,0 +1,146 @@
+/* Colours (light and dark), the page and its cards.
+   Evergreen, for prayer that doesn’t go out of season; gold leaf; and the red of printed rubrics. */
+:root {
+  --bg: #f4f1e8; /* old paper */
+  --paper: #fffdf8;
+  --ink: #20261f;
+  --muted: #5f685f;
+  --line: #ddd8c8;
+  --deep: #1f4d3f; /* evergreen */
+  --deep-soft: #e2ece4;
+  --rubric: #a02c2c; /* the red of V. and R. in a missal */
+  --gold: #c9a24a;
+  --gold-ink: #6f5418;
+  --shadow: 0 1px 2px rgba(32, 38, 31, 0.06), 0 8px 24px rgba(32, 38, 31, 0.07);
+  --f-display: 'Cormorant Garamond', 'EB Garamond', Garamond, Georgia, serif;
+  --f-body: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
+  --f-ui: 'Jost', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0f1512;
+    --paper: #18211c;
+    --ink: #e9ece4;
+    --muted: #a0aca2;
+    --line: #2c3932;
+    --deep: #9fceb8;
+    --deep-soft: #21322a;
+    --rubric: #ee9088;
+    --gold: #d7b462;
+    --gold-ink: #2b2008;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0f1512;
+  --paper: #18211c;
+  --ink: #e9ece4;
+  --muted: #a0aca2;
+  --line: #2c3932;
+  --deep: #9fceb8;
+  --deep-soft: #21322a;
+  --rubric: #ee9088;
+  --gold: #d7b462;
+  --gold-ink: #2b2008;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+body.reading {
+  overflow: hidden; /* the page behind an open prayer stays where it is */
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.main,
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+/* wide or unfolded: two columns on the home screen */
+@media (min-width: 640px) {
+  .wrap {
+    max-width: 1040px;
+    padding-left: max(28px, env(safe-area-inset-left, 0px));
+    padding-right: max(28px, env(safe-area-inset-right, 0px));
+  }
+  .main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.sheet:focus {
+  outline: none;
+}
+.card {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 25px;
+  margin: 0;
+  line-height: 1.15;
+}
+.head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.label {
+  font-family: var(--f-ui);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+.meta {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  color: var(--muted);
+}
+.empty {
+  color: var(--muted);
+  font-style: italic;
+  margin: 8px 0 4px;
+}
+.empty a {
+  color: var(--deep);
+}

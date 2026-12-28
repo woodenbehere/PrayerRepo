@@ -1,0 +1,341 @@
+#!/usr/bin/env node
+/* Smoke test: opens the built index.html in headless Chrome at the three phone widths (Samsung folded 344,
+   iPhone 390, Samsung unfolded 884), in light and dark, checks the prayers themselves (every id, category and
+   "@prayer" line), the footer
+   version, and walks through the app the way it's used. Fails on any script error.
+   Usage:  node tools/smoke.mjs [--out=DIR]   (screenshots go to DIR, default smoke-out/)
+   Needs Chrome (CHROME=/path/to/chrome to choose) and playwright-core. */
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { createRequire } from 'node:module';
+import { ROOT, version } from './build.mjs';
+
+const require = createRequire(import.meta.url);
+let pw;
+for (const p of ['playwright-core', 'playwright', '/opt/npm-tools/node_modules/playwright-core'])
+  try {
+    pw = require(p);
+    break;
+  } catch (e) {}
+if (!pw) throw new Error('playwright-core not found: npm i --no-save playwright-core');
+const CHROME =
+  process.env.CHROME ||
+  ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium'].find(p => fs.existsSync(p));
+const OUT = path.resolve(
+  (process.argv.find(a => a.startsWith('--out=')) || '').slice(6) || path.join(ROOT, 'smoke-out')
+);
+fs.mkdirSync(OUT, { recursive: true });
+
+/* a tiny static server for the repo, so the service worker and manifest load as they do on GitHub Pages */
+const TYPES = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.png': 'image/png',
+  '.webmanifest': 'application/manifest+json',
+  '.css': 'text/css',
+};
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  const f = p.endsWith('/') ? p + 'index.html' : p;
+  if (!f.startsWith(ROOT) || !fs.existsSync(f)) return res.writeHead(404).end();
+  res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
+  fs.createReadStream(f).pipe(res);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const URL0 = `http://localhost:${server.address().port}/index.html`;
+
+const browser = await pw.chromium.launch({ executablePath: CHROME });
+const problems = [];
+const want = 'v' + version();
+let n = 0;
+for (const width of [344, 390, 884])
+  for (const scheme of ['light', 'dark']) {
+    const tag = `${width}-${scheme}`;
+    const ctx = await browser.newContext({
+      viewport: { width, height: 900 },
+      colorScheme: scheme,
+      deviceScaleFactor: 1,
+    });
+    await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    const pg = await ctx.newPage();
+    await pg.addInitScript(() => {
+      // a pretend controller, so the game controller code can be tested without one
+      window.__pad = {
+        index: 0,
+        id: 'smoke test pad',
+        connected: true,
+        axes: [0, 0, 0, 0],
+        buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })),
+      };
+      navigator.getGamepads = () => [window.__pad];
+    });
+    pg.on('pageerror', e => problems.push(`${tag}: ${e.message}`));
+    pg.on('console', m => {
+      if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|fonts\.g/.test(m.text()))
+        problems.push(`${tag}: console: ${m.text()}`);
+    });
+    const step = async (what, fn) => {
+      try {
+        await fn();
+      } catch (e) {
+        problems.push(`${tag}: ${what}: ${e.message.split('\n')[0]}`);
+      }
+    };
+    const shot = async (name, full) => pg.screenshot({ path: path.join(OUT, `${tag}-${name}.png`), fullPage: !!full });
+    const tap = sel => pg.evaluate(s => document.querySelector(s).click(), sel);
+    await pg.goto(URL0);
+    await pg.waitForTimeout(300);
+
+    await step('footer version', async () => {
+      const v = await pg.evaluate(
+        () => (document.getElementById('appVersion') || document.querySelector('footer') || document.body).textContent
+      );
+      if (!v.includes(want)) throw new Error(`the footer doesn't show ${want} (the version in sw.js)`);
+    });
+    await shot('1-home', true);
+
+    /* ---- the walk-through: browse, read (buttons, a swipe, the arrow keys, a game controller), Back, Latin, text size,
+       favorites, search, a shared link, and adding, editing, backing up and deleting a prayer of one's own ---- */
+    const is = async (what, fn, arg) => {
+      if (!(await pg.evaluate(fn, arg))) throw new Error(what);
+    };
+    const open = async hash => {
+      await pg.evaluate(h => (location.hash = h), hash);
+      await pg.waitForTimeout(150);
+    };
+    const back = async () => {
+      await tap('#prayClose');
+      await pg.waitForTimeout(250);
+    };
+    const pad = async button => {
+      await pg.evaluate(b => (window.__pad.buttons[b].pressed = true), button);
+      await pg.waitForTimeout(120);
+      await pg.evaluate(b => (window.__pad.buttons[b].pressed = false), button);
+      await pg.waitForTimeout(120);
+    };
+    await step('the prayers are well formed', async () => {
+      const bad = await pg.evaluate(() => {
+        const out = [],
+          ids = new Set(PRAYERS.map(p => p.id));
+        if (ids.size !== PRAYERS.length) out.push('two prayers share an id');
+        for (const p of PRAYERS) {
+          if (!/^[a-z0-9-]+$/.test(p.id) || p.id.startsWith('my-') || !p.title || !p.en || !p.from)
+            out.push(p.id + ': something missing');
+          for (const c of p.cat.split(' ')) if (!catById(c) || c === 'mine') out.push(`${p.id}: no category ${c}`);
+          for (const m of (p.en + '\n' + (p.la || '')).matchAll(/^@(.*)$/gm))
+            if (!ids.has(m[1])) out.push(`${p.id}: no prayer ${m[1]}`);
+        }
+        for (let h = 0; h < 366 * 24; h += 5)
+          // every hour of the day, every season
+          for (const x of forThisHour(new Date(2028, 0, 1, h)))
+            if (!ids.has(x.id)) out.push('For This Hour: no prayer ' + x.id);
+        return out;
+      });
+      if (bad.length) throw new Error([...new Set(bad)].join('; '));
+    });
+    await step('Easter, Advent and the seasons', async () => {
+      const got = await pg.evaluate(() =>
+        [
+          ...[2024, 2025, 2026, 2027, 2038].map(y => easter(y).toDateString()),
+          adventStart(2026).toDateString(),
+          season(new Date(2026, 1, 18)),
+          season(new Date(2026, 4, 24)),
+          season(new Date(2026, 4, 25)),
+        ].join('|')
+      );
+      const want =
+        'Sun Mar 31 2024|Sun Apr 20 2025|Sun Apr 05 2026|Sun Mar 28 2027|Sun Apr 25 2038|Sun Nov 29 2026|lent|easter|ordinary';
+      if (got !== want) throw new Error('got ' + got);
+    });
+    await step('nothing is wider than the screen', () =>
+      is('the page scrolls sideways', () => document.documentElement.scrollWidth <= innerWidth)
+    );
+    await step('open a category', async () => {
+      await tap('a[href="#/c/protection"]');
+      await pg.waitForTimeout(200);
+      await is('no prayers listed', () => view === 'protection' && document.querySelectorAll('.p-row').length > 10);
+      await is(
+        'the breaking-curses prayer is not first',
+        () => document.querySelector('[data-open]').dataset.open === 'breaking-curses'
+      );
+    });
+    await shot('2-category');
+    await step('open a prayer, and step with the button, arrow, swipe and controller', async () => {
+      await tap('[data-open="breaking-curses"]');
+      await pg.waitForTimeout(300);
+      await is(
+        'it did not open',
+        () => !$('prayOverlay').hidden && reading === 'breaking-curses' && $('prevBtn').disabled
+      );
+      await is('its words are not all there', () =>
+        /^Heavenly Father, I repent[\s\S]*result of a curse\. Amen\.$/.test($('prayText').innerText.trim())
+      );
+      await shot('3-prayer');
+      const at = n => is(`not at prayer ${n + 1} of the list`, n => listNow.indexOf(reading) === n, n);
+      await tap('#nextBtn');
+      await at(1);
+      await pg.keyboard.press('ArrowRight');
+      await at(2);
+      await pg.evaluate(() => {
+        const b = $('prayText'),
+          T = x => new Touch({ identifier: 1, target: b, clientX: x, clientY: 300 });
+        b.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [T(250)] }));
+        b.dispatchEvent(new TouchEvent('touchmove', { bubbles: true, touches: [T(200)] }));
+        b.dispatchEvent(new TouchEvent('touchmove', { bubbles: true, touches: [T(130)] }));
+        b.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [] }));
+      });
+      await at(3);
+      await pg.evaluate(() => {
+        const ev = new Event('gamepadconnected');
+        Object.defineProperty(ev, 'gamepad', { value: window.__pad });
+        dispatchEvent(ev);
+      });
+      await pg.waitForTimeout(400); // a button within 250 ms of a key counts as the same press
+      await pad(0);
+      await at(4);
+      await pad(1);
+      await at(3);
+      await back();
+      await is('Back did not return to the category', () => $('prayOverlay').hidden && view === 'protection');
+    });
+    await step('the right stick scrolls a long prayer', async () => {
+      await open('#/p/litany-of-the-saints');
+      await pg.evaluate(() => (window.__pad.axes[3] = 1));
+      await pg.waitForTimeout(500);
+      await pg.evaluate(() => (window.__pad.axes[3] = 0));
+      await is('it did not scroll', () => $('praySheet').scrollTop > 100);
+      await is('Next is not at the bottom of the screen', () => {
+        const r = $('nextBtn').getBoundingClientRect();
+        return r.bottom <= innerHeight && r.top > innerHeight - 90;
+      });
+      await pg.waitForTimeout(3300); // let "Controller ready" fade
+      await shot('4-litany');
+    });
+    await step('Latin and text size', async () => {
+      await open('#/p/angelus');
+      await tap('#langBtn [data-l="la"]');
+      await is(
+        'not in Latin',
+        () => /Angelus Domini[\s\S]*Ave Maria/.test($('prayText').innerText) && $('prayText').lang === 'la'
+      );
+      const h = () => pg.evaluate(() => $('prayText').offsetHeight);
+      const before = await h();
+      for (let i = 0; i < 3; i++) await tap('#fsUp');
+      if ((await h()) <= before) throw new Error('A did not make the text larger');
+      await is('wider than the screen', () => $('praySheet').scrollWidth <= $('praySheet').clientWidth + 1);
+      await shot('5-latin-large');
+      for (let i = 0; i < 3; i++) await tap('#fsDown');
+      await tap('#langBtn [data-l="en"]');
+    });
+    await step('favorites', async () => {
+      await tap('#favBtn');
+      await open('#/');
+      await is(
+        'not among the favorites',
+        () => state.fav.angelus && !!document.querySelector('[data-star="angelus"][aria-pressed="true"]')
+      );
+      await tap('[data-star="angelus"]');
+      await is('the star did not come off', () => !state.fav.angelus);
+      await tap('[data-star]');
+    });
+    await step('search', async () => {
+      const find = (q, id) =>
+        is(
+          `“${q}” did not find ${id} first`,
+          ([q, id]) => {
+            $('search').value = q;
+            $('search').dispatchEvent(new Event('input'));
+            return (document.querySelector('[data-open]') || { dataset: {} }).dataset.open === id;
+          },
+          [q, id]
+        );
+      await find('salve regina', 'hail-holy-queen');
+      await find('lord is my shepherd', 'psalm-22');
+      await find('Therese labouré', undefined);
+      await find('curses', 'breaking-curses');
+      await find('hail mary', 'hail-mary');
+      await find('safe journey', 'for-travelers');
+      await shot('6-search');
+      await tap('[data-open]');
+      await pg.waitForTimeout(200);
+      await back();
+      await is(
+        'the results were lost on the way back',
+        () => $('search').value === 'safe journey' && !!document.querySelector('[data-open="for-travelers"]')
+      );
+      await tap('#searchClear');
+    });
+    await step('add a prayer of my own', async () => {
+      await open('#/c/mine');
+      await tap('#addPrayer');
+      await tap('#formSave');
+      await is('an empty prayer was saved', () => !$('formOverlay').hidden && state.mine.length === 0);
+      await pg.fill('#fTitle', 'Sample <b>prayer</b>');
+      await pg.fill('#fText', 'First line\nsecond line\n\nV. Call\nR. Response');
+      await pg.selectOption('#fCat', 'home');
+      await shot('7-add-a-prayer');
+      await tap('#formClose');
+      await is('closing did not ask about unsaved words', () => !$('confirmOverlay').hidden);
+      await tap('#confirmNo');
+      await tap('#formSave');
+      await pg.waitForTimeout(100);
+      await is('not saved', () => state.mine.length === 1 && prayersIn('home').some(p => p.id === state.mine[0].id));
+      await is(
+        'typed HTML was not shown as plain text',
+        () => document.querySelector('.p-title').textContent === 'Sample <b>prayer</b>'
+      );
+      await tap('[data-open]');
+      await pg.waitForTimeout(200);
+      await tap('#editBtn');
+      await pg.fill('#fTitle', 'Sample prayer');
+      await tap('#formSave');
+      await is(
+        'the edit did not show',
+        () => $('prayTitle').textContent === 'Sample prayer' && state.mine.length === 1
+      );
+      await shot('8-my-own-prayer');
+    });
+    await step('it is still there after closing the app, and from its link', async () => {
+      await pg.reload();
+      await pg.waitForTimeout(300);
+      await is('gone after a reload', () => reading === state.mine[0].id && !$('prayOverlay').hidden);
+    });
+    await step('delete it, then bring it back from a backup', async () => {
+      const saved = await pg.evaluate(() => JSON.stringify(state));
+      await tap('#deleteBtn');
+      await is('deleting did not ask first', () => !$('confirmOverlay').hidden && state.mine.length === 1);
+      await tap('#confirmYes');
+      await pg.waitForTimeout(250);
+      await is('not deleted', () => state.mine.length === 0 && $('prayOverlay').hidden);
+      const restore = async text => {
+        await pg.setInputFiles('#importFile', {
+          name: 'b.json',
+          mimeType: 'application/json',
+          buffer: Buffer.from(text),
+        });
+        await pg.waitForTimeout(200);
+      };
+      await restore('{"something":"else"}');
+      await is('a wrong file was accepted', () => /isn’t a Prayer/.test(document.querySelector('.toast').textContent));
+      await restore(saved);
+      await is('not restored', () => state.mine.length === 1 && Object.keys(state.fav).length >= 1);
+    });
+    await step('Escape closes only what is on top', async () => {
+      await open('#/p/memorare');
+      await pg.keyboard.press('Escape');
+      await pg.waitForTimeout(250);
+      await is('Escape did not close the prayer', () => $('prayOverlay').hidden && view === 'home');
+    });
+    await pg.waitForTimeout(3300);
+    await shot('9-home-used', true);
+    await ctx.close();
+    n++;
+  }
+await browser.close();
+server.close();
+if (problems.length) {
+  console.error(`smoke test: ${problems.length} problem(s)\n  ` + problems.join('\n  '));
+  process.exit(1);
+}
+console.log(`smoke test passed: ${n} widths × themes, screenshots in ${path.relative(ROOT, OUT) || OUT}`);

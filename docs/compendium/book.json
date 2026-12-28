@@ -1,0 +1,151 @@
+{
+ "parts": [
+  {
+   "id": "start",
+   "title": "Start here",
+   "icon": "📖",
+   "blurb": "What the app does, how the code is laid out, how it's built, and how to read this book.",
+   "items": [
+    {
+     "chapter": "welcome"
+    },
+    {
+     "chapter": "the-app"
+    },
+    {
+     "chapter": "code-layout"
+    },
+    {
+     "chapter": "build-and-tools"
+    },
+    {
+     "chapter": "javascript-primer"
+    },
+    {
+     "folder": "project"
+    }
+   ]
+  },
+  {
+   "id": "words",
+   "title": "The prayers",
+   "icon": "📜",
+   "blurb": "How a prayer is written down, and every prayer in the collection.",
+   "items": [
+    {
+     "chapter": "prayer-format"
+    },
+    {
+     "folder": "data"
+    }
+   ]
+  },
+  {
+   "id": "finding",
+   "title": "Finding a prayer",
+   "icon": "🔍",
+   "blurb": "Search, the Church year, and the pages of the app.",
+   "items": [
+    {
+     "chapter": "searching"
+    },
+    {
+     "chapter": "church-year"
+    },
+    {
+     "chapter": "screens-and-addresses"
+    },
+    {
+     "folder": "core"
+    },
+    {
+     "folder": "home"
+    },
+    {
+     "folder": "browse"
+    }
+   ]
+  },
+  {
+   "id": "reading",
+   "title": "Reading a prayer",
+   "icon": "🙏",
+   "blurb": "Next and back by button, swipe, key or controller; Latin, text size and sharing.",
+   "items": [
+    {
+     "chapter": "reading-a-prayer"
+    },
+    {
+     "folder": "prayers"
+    }
+   ]
+  },
+  {
+   "id": "own",
+   "title": "Your own",
+   "icon": "✍️",
+   "blurb": "What's saved, adding prayers, backups, installing and working offline.",
+   "items": [
+    {
+     "chapter": "saved-data"
+    },
+    {
+     "chapter": "my-prayers"
+    },
+    {
+     "chapter": "backup-install-offline"
+    },
+    {
+     "folder": "mine"
+    },
+    {
+     "folder": "ui"
+    },
+    {
+     "folder": "app"
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "title": "The look",
+   "icon": "🎨",
+   "blurb": "Evergreen, gold and rubric red, in light and dark, and every stylesheet.",
+   "items": [
+    {
+     "chapter": "styles-and-themes"
+    },
+    {
+     "folder": "css"
+    }
+   ]
+  }
+ ],
+ "appendix": [
+  {
+   "route": "examples",
+   "title": "Live examples",
+   "icon": "🧪"
+  },
+  {
+   "route": "issues",
+   "title": "Optimizations & corrections",
+   "icon": "🛠️"
+  },
+  {
+   "route": "index",
+   "title": "Index of every function",
+   "icon": "🔤"
+  },
+  {
+   "route": "gallery",
+   "title": "Screenshot gallery",
+   "icon": "🖼️"
+  },
+  {
+   "route": "status",
+   "title": "What's explained so far",
+   "icon": "✅"
+  }
+ ]
+}
