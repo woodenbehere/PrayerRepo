@@ -13,6 +13,7 @@ shots: 390-light-2-category, 390-light-3-prayer
 | **Recently Opened** | The last five you opened | [[showPrayer]] |
 | **Browse** | Fifteen categories, and My Prayers | [[CATS]], [[categoryHtml]] |
 | **A prayer** | The words, the source, star, Latin, text size, Previous and Next, Share | [[drawPrayer]] |
+| **Rows of icons** | For the Rosary, the chaplets and other prayers that repeat | [[drawBeads]] |
 | **Add a prayer** | A form for your own | [[openForm]] |
 | **Save / Restore a backup** | Your favorites and prayers in a file | [[mergeBackup]] |
 

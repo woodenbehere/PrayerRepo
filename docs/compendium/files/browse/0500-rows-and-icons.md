@@ -10,7 +10,7 @@ shots: 390-light-2-category
 **`iconCat(p)`**: the icon a prayer wears is its first category's. For one of your own, it's the category you chose, or the pencil if you didn't.
 
 @@ firstWords
-**`firstWords(p)`**: the grey line under a name: the first real words, skipping notes and headings. It reads the prayer with [[prayerLines]], so a prayer that starts with `@sign-of-the-cross` shows "In the name of the Father…".
+**`firstWords(p)`**: the grey line under a name: the first real words, skipping notes, headings and rows of icons. A guide that's only those shows its source instead.
 
 @@ prayerRow
 **`prayerRow(p, why)`**: two buttons side by side, one to open and one to star. `data-open` and `data-star` carry the prayer's id; the taps are handled in one place ([[browse/0520-search-box-and-taps.js]]). `aria-pressed` and the label tell a screen reader what the star does and whether it's on.

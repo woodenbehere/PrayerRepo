@@ -14,7 +14,7 @@ The list you opened a prayer from is the list you step through: a category, your
 | → | ← | the same |
 | ✕ or D-pad → | ○ or D-pad ← | [[prayers/0640-game-controller.js]] |
 
-All of them call [[stepPrayer]].
+**Previous** and **Next** always change the prayer. The other three call [[stepOn]], which in a prayer with rows of icons goes from icon to icon first ([[prayers-that-repeat]]), and otherwise calls [[stepPrayer]] as the buttons do.
 
 ## The game controller
 

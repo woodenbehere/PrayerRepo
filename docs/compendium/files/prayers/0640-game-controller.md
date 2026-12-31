@@ -22,7 +22,7 @@ Two listeners that run **before** the rest of the app (`true`, the capturing pha
 **`typing()`**: is a text box (or anything editable) focused? Then the controller does nothing.
 
 @@ "function act(dir) {"
-**`act(dir)`**: if a prayer is on top ([[prayerOnTop]]), [[stepPrayer]]. Anywhere else ✕ and ○ do nothing.
+**`act(dir)`**: if a prayer is on top ([[prayerOnTop]]), [[stepOn]]: the next icon, or the next prayer. Anywhere else ✕ and ○ do nothing.
 
 @@ "function fire(dir) {"
 **`fire(dir)`**: note the time, act (an error here can't stop the loop), and blur any focused button so a following Enter can't click it.

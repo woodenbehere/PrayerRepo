@@ -8,7 +8,7 @@ See [[saved-data]].
 **`APP_VERSION`** is filled in by the build from [[sw.js]].
 
 @@ LS_KEY
-Four of the names this app uses in the phone's storage: the record, the theme, the language and the text size. (The fifth, `prayerrepo-backup`, is in [[app/0815-backup-reminder.js]].) All the Parden Web Apps share one address and so one storage, which is why each name starts with `prayerrepo-`.
+Four of the names this app uses in the phone's storage: the record, the theme, the language and the text size. (Two more, `prayerrepo-backup` and `prayerrepo-beads`, are in [[app/0815-backup-reminder.js]] and [[prayers/0604-bead-rows.js]].) All the Parden Web Apps share one address and so one storage, which is why each name starts with `prayerrepo-`.
 
 @@ $
 **`$('search')`** is short for `document.getElementById('search')`.

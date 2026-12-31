@@ -20,7 +20,7 @@ The page every screen is drawn into. [[tools/build.mjs]] puts the stylesheet at 
 **The prayer sheet**: the heading with the prayer's name, the star, **EN | LA**, **a | A** and ×; an empty body that [[drawPrayer]] fills; and the bar with **Previous**, the place in the list, and **Next**. `tabindex="-1"` lets the script move the keyboard's focus into the sheet.
 
 @@ "<div class="overlay" id="formOverlay" hidden>"
-**The form** for a prayer of your own: name, words, category, source. The categories are put in the drop-down by [[mine/0700-my-prayers.js]]. `role="alert"` makes a screen reader say the error line as soon as it appears.
+**The form** for a prayer of your own: name, words, category, source, and a hint about the marks, with the line that makes a row of icons. The categories are put in the drop-down by [[mine/0700-my-prayers.js]]. `role="alert"` makes a screen reader say the error line as soon as it appears.
 
 @@ "<div class="overlay" id="installOverlay" hidden>"
 **The install steps** and **the confirm box**. The pop-ups come in this order for a reason: when two are open, the later one is on top, and Escape relies on that ([[ui/0300-overlays-toast-confirm.js]]).

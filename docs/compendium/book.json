@@ -70,10 +70,13 @@
    "id": "reading",
    "title": "Reading a prayer",
    "icon": "🙏",
-   "blurb": "Next and back by button, swipe, key or controller; Latin, text size and sharing.",
+   "blurb": "Next and back by button, swipe, key or controller; icons for prayers that repeat; Latin, text size and sharing.",
    "items": [
     {
      "chapter": "reading-a-prayer"
+    },
+    {
+     "chapter": "prayers-that-repeat"
     },
     {
      "folder": "prayers"

@@ -8,6 +8,9 @@
    In the words themselves: a blank line starts a new paragraph, "V. " and "R. " start a versicle and
    its response, "Holy Mary | pray for us" is a line of a litany, [square brackets] make a small gray
    note, "# " a heading, and "@hail-mary" on a line of its own puts in that whole prayer.
+   Prayers that repeat: "= our-father hail-mary*10" is a row of icons to tap or swipe through. Words that belong to one
+   prayer only go in its parts: { title, icon, en, la }, icons being in 0170-bead-icons.js. times: 3 makes a short
+   prayer a row of itself.
    ===================================================================== */
 const PRAYERS = [];
 PRAYERS.push(

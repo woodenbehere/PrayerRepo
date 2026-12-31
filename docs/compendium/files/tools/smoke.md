@@ -23,7 +23,7 @@ The footer must show the version from `sw.js`.
 The helpers: **`is`** fails with a message unless something is true in the page, **`open`** goes to an address, **`back`** closes the prayer, **`pad`** presses and lets go of a controller button.
 
 @@ "await step('the prayers are well formed'"
-**Every prayer entry is checked**: no two share an id, none is missing its name, words or source, every category exists, and every `@prayer` line names a real prayer. Then [[forThisHour]] is asked for every fifth hour of a whole leap year, to be sure it never names a prayer that isn't there. This is the check that catches a slip when prayers are added.
+**Every prayer entry is checked**: no two share an id, none is missing its name, words or source, every category exists, and every `@prayer` line names a real prayer. Every row of icons must be understood, have an icon for each prayer, use everything in `parts`, and be the same length in Latin as in English. Then [[forThisHour]] is asked for every fifth hour of a whole leap year, to be sure it never names a prayer that isn't there. This is the check that catches a slip when prayers are added.
 
 @@ "await step('Easter, Advent and the seasons'"
 Five known Easters, one Advent, and three days either side of a change of season. See [[church-year]].
@@ -33,6 +33,9 @@ The page must not scroll sideways; then a category is opened, and the Prayer for
 
 @@ "await step('open a prayer, and step"
 Opens that prayer, checks it from its first words to its last, then steps through the list every way there is: the **Next** button, the → key, a swipe made of touch events, and the controller's ✕ and ○. The 400 ms wait is there because the app treats a key and a button within 250 ms of each other as one press.
+
+@@ "await step('icons for prayers that repeat'"
+On the Angelic Trisagion: a swipe on the box, a swipe on the words, ✕, ○, →, and taps must each move by exactly one, with the box always under the right row and showing the right count. A finished row must be gold and the next heading must come to the top. The place must survive closing the prayer and reloading the app; a finished prayer must start afresh; **Start again** and a new day must clear it. In the Angelus, the verse before the next Hail Mary must be in sight. Sharing must give the words once.
 
 @@ "await step('the right stick scrolls"
 Tilts the pretend stick for half a second on the Litany of the Saints, and checks **Next** is still at the bottom of the screen.

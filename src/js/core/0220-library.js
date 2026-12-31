@@ -25,7 +25,7 @@ function searchable(p) {
     x = {
       title: plain(p.title),
       aka: plain((p.aka || '') + ' ' + cats.join(' ')),
-      text: plain(p.en + ' ' + (p.la || '') + ' ' + (p.from || '')),
+      text: plain([p, ...Object.values(p.parts || {})].map(w => `${w.en} ${w.la || ''} ${w.from || ''}`).join(' ')),
     };
     plainText.set(p.id, x);
   }

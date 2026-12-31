@@ -41,17 +41,17 @@ Ego tali animatus confidentia, ad te, Virgo virginum, Mater, curro, ad te venio,
     en: `V. The Angel of the Lord declared unto Mary.
 R. And she conceived of the Holy Spirit.
 
-@hail-mary
+= hail-mary
 
 V. Behold the handmaid of the Lord.
 R. Be it done unto me according to thy word.
 
-@hail-mary
+= hail-mary
 
 V. And the Word was made flesh.
 R. And dwelt among us.
 
-@hail-mary
+= hail-mary
 
 V. Pray for us, O holy Mother of God.
 R. That we may be made worthy of the promises of Christ.
@@ -60,17 +60,17 @@ Let us pray. Pour forth, we beseech Thee, O Lord, Thy grace into our hearts; tha
     la: `V. Angelus Domini nuntiavit Mariae.
 R. Et concepit de Spiritu Sancto.
 
-@hail-mary
+= hail-mary
 
 V. Ecce ancilla Domini.
 R. Fiat mihi secundum verbum tuum.
 
-@hail-mary
+= hail-mary
 
 V. Et Verbum caro factum est.
 R. Et habitavit in nobis.
 
-@hail-mary
+= hail-mary
 
 V. Ora pro nobis, sancta Dei Genetrix.
 R. Ut digni efficiamur promissionibus Christi.
@@ -327,11 +327,15 @@ Quoniam itaque tuus sum, O bona Mater, serva me, defende me, ut rem ac possessio
     title: 'Three Hail Marys',
     aka: 'By thy holy and Immaculate Conception',
     from: 'Traditional devotion for purity, morning and night',
-    en: `[Say this three times, morning and night.]
-
-@hail-mary
-
-By thy holy and Immaculate Conception, O Mary, make my body pure and my soul holy. Amen.`,
+    en: `[Morning and night.]
+= hail-mary purity hail-mary purity hail-mary purity`,
+    parts: {
+      purity: {
+        title: 'By Thy Immaculate Conception',
+        icon: 'lily',
+        en: `By thy holy and Immaculate Conception, O Mary, make my body pure and my soul holy. Amen.`,
+      },
+    },
   },
   {
     id: 'miraculous-medal',

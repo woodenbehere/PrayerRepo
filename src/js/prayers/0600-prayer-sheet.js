@@ -23,9 +23,11 @@ function drawPrayer() {
   $('favBtn').innerHTML = starIcon(fav);
   $('favBtn').setAttribute('aria-pressed', String(fav));
   $('prayBody').innerHTML =
-    `<div class="prayer" id="prayText" lang="${l}">${prayerHtml(p[l], l)}</div>` +
+    `<div class="prayer" id="prayText" lang="${l}">${prayerHtml(wordsOf(p, l), l, p.parts)}</div>` +
     (p.from ? `<p class="source"><span class="label">Source</span> ${esc(p.from)}</p>` : '') +
-    `<div class="pray-acts"><button class="btn" id="shareBtn">Share</button>${mine ? '<button class="btn" id="editBtn">Edit</button><button class="btn" id="deleteBtn">Delete</button>' : ''}</div>`;
+    `<div class="pray-acts"><button class="btn" id="againBtn" hidden>Start again</button><button class="btn" id="shareBtn">Share</button>${mine ? '<button class="btn" id="editBtn">Edit</button><button class="btn" id="deleteBtn">Delete</button>' : ''}</div>`;
+  drawBeads();
+  $('againBtn').onclick = startAgain;
   $('shareBtn').onclick = sharePrayer;
   if (mine) {
     $('editBtn').onclick = () => openForm(p);

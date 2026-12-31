@@ -75,7 +75,7 @@
     <div class="sheet-head"><h3 id="formTitle">Add a prayer</h3><button class="round close" id="formClose" aria-label="Close">×</button></div>
     <label class="field"><span class="label">Name</span><input id="fTitle" type="text" maxlength="120" autocomplete="off"></label>
     <label class="field"><span class="label">The words</span><textarea id="fText" rows="9"></textarea></label>
-    <p class="meta hint">Leave an empty line between paragraphs. Start a line with “V. ” or “R. ” for a call and its response, or put [square brackets] around a small note.</p>
+    <p class="meta hint">Leave an empty line between paragraphs. Start a line with “V. ” or “R. ” for a call and its response, or put [square brackets] around a small note. A line like “= our-father hail-mary*10” makes a row of icons to count on.</p>
     <label class="field"><span class="label">Also show it in</span><select id="fCat"></select></label>
     <label class="field"><span class="label">Where it’s from (optional)</span><input id="fFrom" type="text" maxlength="200" autocomplete="off"></label>
     <p class="form-err" id="formErr" role="alert"></p>

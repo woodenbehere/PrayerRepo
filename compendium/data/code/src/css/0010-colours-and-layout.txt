@@ -11,6 +11,11 @@
   --rubric: #a02c2c; /* the red of V. and R. in a missal */
   --gold: #c9a24a;
   --gold-ink: #6f5418;
+  --gold-line: #8a6a1c; /* the edge of gold icons, and finished headings */
+  --rose: #b8324f; /* icons already prayed, as in Rose Garden of Mary */
+  --rose-deep: #86203a;
+  --rose-light: #e57f93;
+  --bud: #a79f8c; /* icons not yet prayed */
   --shadow: 0 1px 2px rgba(32, 38, 31, 0.06), 0 8px 24px rgba(32, 38, 31, 0.07);
   --f-display: 'Cormorant Garamond', 'EB Garamond', Garamond, Georgia, serif;
   --f-body: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
@@ -28,6 +33,11 @@
     --rubric: #ee9088;
     --gold: #d7b462;
     --gold-ink: #2b2008;
+    --gold-line: #e3c679;
+    --rose: #e05a74;
+    --rose-deep: #ffb3c1;
+    --rose-light: #a8304c;
+    --bud: #738077;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
     color-scheme: dark;
   }
@@ -43,6 +53,11 @@
   --rubric: #ee9088;
   --gold: #d7b462;
   --gold-ink: #2b2008;
+  --gold-line: #e3c679;
+  --rose: #e05a74;
+  --rose-deep: #ffb3c1;
+  --rose-light: #a8304c;
+  --bud: #738077;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
   color-scheme: dark;
 }

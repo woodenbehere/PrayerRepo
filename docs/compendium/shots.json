@@ -7,6 +7,18 @@
   "caption": "The backup reminder, after adding three prayers (iPhone, dark)",
   "files": []
  },
+ "390-dark-11-icons": {
+  "caption": "The Angelic Trisagion: seven prayers said, the next in the box (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-12-icons-gold": {
+  "caption": "A row finished: the next part comes to the top (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-13-rosary": {
+  "caption": "The Rosary, in the first decade (iPhone, dark)",
+  "files": []
+ },
  "390-dark-2-category": {
   "caption": "Protection & Deliverance, opened from its tile (iPhone, dark)",
   "files": []
@@ -49,6 +61,25 @@
   "caption": "The backup reminder, after adding three prayers (iPhone, light)",
   "files": [
    "app/0815"
+  ]
+ },
+ "390-light-11-icons": {
+  "caption": "The Angelic Trisagion: seven prayers said, the next in the box (iPhone, light)",
+  "files": [
+   "prayers/0604",
+   "src/css/0070"
+  ]
+ },
+ "390-light-12-icons-gold": {
+  "caption": "A row finished: the next part comes to the top (iPhone, light)",
+  "files": [
+   "prayers/0606"
+  ]
+ },
+ "390-light-13-rosary": {
+  "caption": "The Rosary, in the first decade (iPhone, light)",
+  "files": [
+   "data/0090"
   ]
  },
  "390-light-2-category": {
@@ -109,6 +140,18 @@
  },
  "884-light-10-backup-reminder": {
   "caption": "The backup reminder, after adding three prayers (Samsung unfolded)",
+  "files": []
+ },
+ "884-light-11-icons": {
+  "caption": "The Angelic Trisagion: seven prayers said, the next in the box (Samsung unfolded)",
+  "files": []
+ },
+ "884-light-12-icons-gold": {
+  "caption": "A row finished: the next part comes to the top (Samsung unfolded)",
+  "files": []
+ },
+ "884-light-13-rosary": {
+  "caption": "The Rosary, in the first decade (Samsung unfolded)",
   "files": []
  },
  "884-light-2-category": {

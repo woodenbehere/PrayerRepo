@@ -1,6 +1,6 @@
 # Prayer Repository
 
-Catholic prayers for every need, in one place: search them by name, need or words, keep favorites, and add your own. 187 prayers in 15 categories, 85 of them in Latin as well. “For this hour” suggests prayers for the time of day, the weekday and the season of the Church. In a prayer, swipe (or tap Next, or press ✕ on a game controller) to go on to the next in the list. Everything stays on the phone. It works offline and installs to the home screen.
+Catholic prayers for every need, in one place: search them by name, need or words, keep favorites, and add your own. 187 prayers in 15 categories, 85 of them in Latin as well. “For this hour” suggests prayers for the time of day, the weekday and the season of the Church. In a prayer, swipe (or tap Next, or press ✕ on a game controller) to go on to the next in the list. Prayers that repeat, like the Rosary and the chaplets, have a row of icons for each part: tap or swipe through them, as in Rose Garden of Mary, and your place is kept for the day. Everything stays on the phone. It works offline and installs to the home screen.
 
 Use it: https://woodenbehere.github.io/PrayerRepo/
 
@@ -40,7 +40,7 @@ R. Its response.
 },
 ```
 
-A blank line starts a new paragraph; `Holy Mary, | pray for us.` is a line of a litany; `# Title` is a heading; `@hail-mary` on its own line puts in that whole prayer. The smoke test checks every id, category and `@` line.
+A blank line starts a new paragraph; `Holy Mary, | pray for us.` is a line of a litany; `# Title` is a heading; `@hail-mary` on its own line puts in that whole prayer; `= our-father hail-mary*10` on its own line is a row of icons to count on. Words used only in one prayer’s rows go in its `parts` (see the Angelic Trisagion), and `times: 3` makes a short prayer a row of itself. The smoke test checks every id, category and `@` line.
 
 ## Working on the code
 

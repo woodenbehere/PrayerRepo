@@ -33,6 +33,7 @@ R. And let perpetual light shine upon them.`,
 | `[Name your intention.]` | A small grey note |
 | `# On each decade` | A heading |
 | `@hail-mary` | That whole prayer, in the language being read |
+| `= our-father hail-mary*10` | A row of icons to count on ([[prayers-that-repeat]]) |
 
 The same marks work in the prayers you add yourself.
 

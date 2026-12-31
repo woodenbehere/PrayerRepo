@@ -1,5 +1,13 @@
 # Changelog
 
+## v3 (30 December 2026)
+
+- Prayers that repeat now have rows of icons, the same ones as in Rose Garden of Mary, with a box showing the next prayer. Tap, swipe, use the arrow keys or a game controller to go from one to the next; a finished row turns gold.
+- They're in the Rosary, the chaplets of Divine Mercy, St. Michael and the Seven Sorrows, the Angelic Trisagion, the Way of the Cross, the Angelus, Three Hail Marys and the Fatima Pardon Prayer.
+- Your place is kept until the end of the day. A finished prayer starts afresh the next time it's opened, and **Start again** clears one halfway.
+- The Rosary is laid out decade by decade, with the mystery of each set.
+- Prayers you add can have rows too, with a line like `= our-father hail-mary*10`.
+
 ## v2 (30 December 2026)
 
 - The Angelic Trisagion, the Trinitarians' devotion to the Holy Trinity, in English and Latin, in Rosary & Chaplets.

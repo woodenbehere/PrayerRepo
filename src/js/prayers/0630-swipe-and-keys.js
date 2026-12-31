@@ -1,5 +1,7 @@
 /* Swiping and the arrow keys */
 let swipe = null;
+// What moves with the finger: the next-prayer box where there are icons to count on, otherwise the whole prayer
+const swiped = () => document.querySelector('#prayText .next-prayer') || $('prayText');
 $('prayBody').addEventListener(
   'touchstart',
   e => {
@@ -18,7 +20,7 @@ $('prayBody').addEventListener(
       swipe.across = Math.abs(dx) > Math.abs(dy) * 1.5;
     if (!swipe.across) return;
     swipe.dx = dx;
-    const t = $('prayText');
+    const t = swiped();
     t.style.transition = 'none';
     t.style.transform = `translateX(${dx * 0.4}px)`;
     t.style.opacity = String(1 - Math.min(0.5, Math.abs(dx) / 400));
@@ -29,9 +31,9 @@ function endSwipe(go) {
   if (!swipe) return;
   const { dx, across } = swipe;
   swipe = null;
-  const t = $('prayText');
+  const t = swiped();
   if (t) t.style.cssText = 'transition:transform .2s,opacity .2s';
-  if (go && across && Math.abs(dx) >= 60) stepPrayer(dx < 0 ? 1 : -1);
+  if (go && across && Math.abs(dx) >= 60) stepOn(dx < 0 ? 1 : -1);
 }
 $('prayBody').addEventListener('touchend', () => endSwipe(true));
 $('prayBody').addEventListener('touchcancel', () => endSwipe(false));
@@ -39,6 +41,6 @@ $('prayBody').addEventListener('touchcancel', () => endSwipe(false));
 const prayerOnTop = () => !!reading && $('formOverlay').hidden && $('confirmOverlay').hidden;
 document.addEventListener('keydown', e => {
   if (!prayerOnTop() || e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.key === 'ArrowRight') stepPrayer(1);
-  else if (e.key === 'ArrowLeft') stepPrayer(-1);
+  if (e.key === 'ArrowRight') stepOn(1);
+  else if (e.key === 'ArrowLeft') stepOn(-1);
 });

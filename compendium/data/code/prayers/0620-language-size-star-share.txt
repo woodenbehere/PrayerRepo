@@ -27,7 +27,7 @@ $('favBtn').onclick = () => {
 async function sharePrayer() {
   const p = prayerById(reading),
     l = langFor(p),
-    text = p.title + '\n\n' + prayerPlain(p[l], l),
+    text = p.title + '\n\n' + prayerPlain(wordsOf(p, l), l, p.parts),
     onWeb = location.protocol === 'https:' && catsOf(p)[0] !== 'mine',
     link = onWeb ? location.href.split('#')[0] + '#/p/' + p.id : '';
   if (navigator.share) {

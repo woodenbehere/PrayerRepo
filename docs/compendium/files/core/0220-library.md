@@ -18,7 +18,7 @@ See [[searching]].
 **`plainText`** remembers the result for each prayer, so the work is done once.
 
 @@ searchable
-**`searchable(p)`**: a prayer's three searchable parts: its name; its other names and its categories' names; and all its words in both languages with its source.
+**`searchable(p)`**: a prayer's three searchable parts: its name; its other names and its categories' names; and all its words in both languages, those in its `parts` too, with its source.
 
 @@ searchPrayers
 **`searchPrayers(query)`**: every word typed must be somewhere in the prayer. Those that pass get points, and the highest come first:

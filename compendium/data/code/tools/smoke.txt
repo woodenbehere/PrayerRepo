@@ -126,6 +126,25 @@ for (const width of [344, 390, 884])
           for (const m of (p.en + '\n' + (p.la || '')).matchAll(/^@(.*)$/gm))
             if (!ids.has(m[1])) out.push(`${p.id}: no prayer ${m[1]}`);
         }
+        for (const p of PRAYERS) {
+          const rows = l => prayerLines(wordsOf(p, l), l, p.parts).filter(x => x.k === 'row');
+          for (const l of ['en', 'la'])
+            if (prayerLines(wordsOf(p, l), l, p.parts).some(x => x.k === 'p' && /^= /.test(x.t)))
+              out.push(p.id + ': a row names something unknown');
+          if (
+            rows('en')
+              .map(x => x.seq.length)
+              .join() !==
+            rows('la')
+              .map(x => x.seq.length)
+              .join()
+          )
+            out.push(p.id + ': rows differ in Latin');
+          for (const x of rows('en'))
+            for (const b of x.seq) if (!BEAD_ICONS[b.icon || b.id]) out.push(`${p.id}: no icon for ${b.title}`);
+          const used = new Set(rows('en').flatMap(x => x.seq));
+          for (const k in p.parts || {}) if (!used.has(p.parts[k])) out.push(`${p.id}: ${k} is never used`);
+        }
         for (let h = 0; h < 366 * 24; h += 5)
           // every hour of the day, every season
           for (const x of forThisHour(new Date(2028, 0, 1, h)))
@@ -198,6 +217,135 @@ for (const width of [344, 390, 884])
       await at(3);
       await back();
       await is('Back did not return to the category', () => $('prayOverlay').hidden && view === 'protection');
+    });
+    await step('icons for prayers that repeat', async () => {
+      const said = async (r, n, box) =>
+        is(
+          `row ${r + 1} should have ${n} lit, and the box “${box}”; it has ${await pg.evaluate(r => beadRows()[r].n, r)} and “${await pg.evaluate(() => (document.querySelector('.np-label') || { innerText: '' }).innerText)}”`,
+          ([r, n, box]) => {
+            const label = document.querySelector('.np-label');
+            const lit = document.querySelectorAll('.bead-row')[r].querySelectorAll('.on').length;
+            return (
+              lit === n &&
+              beadRows()[r].n === n &&
+              (label ? label.textContent : '').includes(box) &&
+              document.querySelectorAll('.next-prayer').length === (box ? 1 : 0)
+            );
+          },
+          [r, n, box]
+        );
+      const swipeOn = (sel, by) =>
+        pg.evaluate(
+          ([sel, by]) => {
+            const b = document.querySelector(sel),
+              T = x => new Touch({ identifier: 1, target: b, clientX: x, clientY: 300 });
+            b.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [T(200)] }));
+            b.dispatchEvent(new TouchEvent('touchmove', { bubbles: true, touches: [T(200 + by / 4)] }));
+            b.dispatchEvent(new TouchEvent('touchmove', { bubbles: true, touches: [T(200 + by)] }));
+            b.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [] }));
+          },
+          [sel, by]
+        );
+      await open('#/p/angelic-trisagion');
+      await is(
+        'not three rows of twelve',
+        () =>
+          beadRows()
+            .map(x => x.seq.length)
+            .join() === '12,12,12'
+      );
+      await said(0, 0, 'Holy God');
+      await swipeOn('.next-prayer', -120);
+      await said(0, 1, 'Our Father');
+      await swipeOn('.prayer h4', -120);
+      await said(0, 2, '1 of 9');
+      await pg.waitForTimeout(400);
+      await pad(0);
+      await said(0, 3, '2 of 9');
+      await pad(1);
+      await said(0, 2, '1 of 9');
+      await pg.waitForTimeout(400);
+      await pg.keyboard.press('ArrowRight');
+      await said(0, 3, '2 of 9');
+      await tap('.beads .bead:nth-child(3)');
+      await said(0, 2, '1 of 9');
+      for (let i = 0; i < 5; i++) await tap('.beads .bead:nth-child(12)');
+      await said(0, 7, '6 of 9');
+      await is('swiping changed the prayer', () => reading === 'angelic-trisagion');
+      await pg.waitForTimeout(700);
+      await shot('11-icons');
+      for (let i = 0; i < 5; i++) await swipeOn('.next-prayer', -120);
+      await said(0, 12, 'Holy God');
+      await is(
+        'the finished row is not gold',
+        () => document.querySelectorAll('.bead-row')[0].querySelectorAll('.gold').length === 12
+      );
+      await pg.waitForTimeout(1300);
+      await is('the next heading did not come to the top', () => {
+        const y =
+          document.querySelectorAll('.prayer h4')[2].getBoundingClientRect().top -
+          document.querySelector('#praySheet .sheet-head').getBoundingClientRect().bottom;
+        return y > -2 && y < 40;
+      });
+      await shot('12-icons-gold');
+      await swipeOn('.next-prayer', 120);
+      await said(0, 11, 'Glory Be');
+      await open('#/');
+      await open('#/p/angelic-trisagion');
+      await said(0, 11, 'Glory Be');
+      await pg.reload();
+      await pg.waitForTimeout(400);
+      await said(0, 11, 'Glory Be');
+      for (let i = 0; i < 25; i++) await pg.evaluate(() => stepOn(1));
+      await is(
+        'no “all said” message',
+        () =>
+          /All the prayers are said/.test(document.querySelector('.toast').textContent) &&
+          !document.querySelector('.next-prayer')
+      );
+      await open('#/');
+      await open('#/p/angelic-trisagion');
+      await said(0, 0, 'Holy God'); // finished, so it starts afresh
+      await pg.evaluate(() => stepOn(1));
+      await tap('#againBtn');
+      await said(0, 0, 'Holy God');
+      await is('Start again is still offered', () => $('againBtn').hidden);
+      await pg.evaluate(() => {
+        stepOn(1);
+        beads.day = 'yesterday';
+        drawBeads();
+      });
+      await said(0, 0, 'Holy God');
+      await is('sharing should give the words once', () => {
+        const p = prayerById('divine-mercy-chaplet'),
+          s = prayerPlain(wordsOf(p, 'en'), 'en', p.parts);
+        return s.split('Eternal Father, I offer').length === 2 && /For the Sake of His Passion \(10 times\)/.test(s);
+      });
+      await open('#/p/angelus');
+      await pg.evaluate(() => stepOn(1));
+      await pg.waitForTimeout(1300);
+      await is('the second verse of the Angelus is out of sight', () => {
+        const v = [...document.querySelectorAll('.prayer .vr')]
+          .find(x => /handmaid/.test(x.textContent))
+          .getBoundingClientRect();
+        return (
+          v.top >= document.querySelector('#praySheet .sheet-head').getBoundingClientRect().bottom - 2 &&
+          v.bottom < innerHeight
+        );
+      });
+      await open('#/p/fatima-pardon');
+      await said(0, 0, '1 of 3');
+      await open('#/p/rosary');
+      await pg.evaluate(() => {
+        for (let i = 0; i < 12; i++) stepOn(1);
+      });
+      await said(1, 5, '5 of 10');
+      await is(
+        'the rosary is wider than the screen',
+        () => $('praySheet').scrollWidth <= $('praySheet').clientWidth + 1
+      );
+      await pg.waitForTimeout(4000);
+      await shot('13-rosary');
     });
     await step('the right stick scrolls a long prayer', async () => {
       await open('#/p/litany-of-the-saints');

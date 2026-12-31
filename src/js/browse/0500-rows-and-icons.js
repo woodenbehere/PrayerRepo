@@ -10,8 +10,8 @@ const iconCat = p => {
 };
 // The first words of a prayer, for the second line of its row
 function firstWords(p) {
-  const l = prayerLines(p.en, 'en').find(x => x.t && x.k !== 'rub' && x.k !== 'h');
-  return l ? l.t.slice(0, 90) : '';
+  const l = prayerLines(p.en, 'en', p.parts).find(x => x.t && x.k !== 'rub' && x.k !== 'h');
+  return l ? l.t.slice(0, 90) : p.from || ''; // a guide that’s all icons and notes shows its source
 }
 function prayerRow(p, why) {
   const fav = !!state.fav[p.id];

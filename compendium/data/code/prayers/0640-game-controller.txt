@@ -50,7 +50,7 @@
   };
   function act(dir) {
     if (document.hidden || typing()) return;
-    if (prayerOnTop()) stepPrayer(dir);
+    if (prayerOnTop()) stepOn(dir);
   }
   function fire(dir) {
     padAt = now();

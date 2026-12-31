@@ -12,7 +12,7 @@ See [[reading-a-prayer]].
 **`langFor(p)`**: Latin only if it's chosen *and* this prayer has it. The choice itself isn't changed, so the next prayer with Latin shows Latin again.
 
 @@ drawPrayer
-**`drawPrayer()`** fills the sheet: the name, **EN | LA** (hidden if there's no Latin), the star, the words from [[prayerHtml]], the source, and the buttons; **Edit** and **Delete** only for your own. `lang` on the words tells the phone which language it's reading, for its voice and for breaking words. Then the place in the list, and **Previous** or **Next** greyed out at the ends.
+**`drawPrayer()`** fills the sheet: the name, **EN | LA** (hidden if there's no Latin), the star, the words from [[prayerHtml]], the source, and the buttons (**Start again** only while icons are lit); **Edit** and **Delete** only for your own. `lang` on the words tells the phone which language it's reading, for its voice and for breaking words. [[drawBeads]] then fills any rows of icons. Then the place in the list, and **Previous** or **Next** greyed out at the ends.
 
 @@ applySize
 **`applySize()`** sets the CSS value `--ps`, which the stylesheet multiplies every size by. Called once at the start so the first prayer already has the right size.

@@ -11,6 +11,10 @@ interface Prayer {
   from?: string;
   en: string;
   la?: string;
+  /** said this many times: shown as a row of icons */
+  times?: number;
+  /** words used only in this prayer’s rows of icons, by the name the row uses */
+  parts?: Record<string, { title: string; icon?: string; en: string; la?: string }>;
   /** your own prayers only: when it was last saved */
   at?: number;
 }

@@ -299,3 +299,6 @@ h2 { font-size: 23px; }
 .try-svg svg { max-width: 100%; height: auto; overflow: visible; }
 .try-svg figcaption { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
 .try-svg .cat-ic { fill: none; stroke: var(--link); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.try-svg .hp-o { fill: #b8324f; stroke: #86203a; stroke-width: 1.4; }
+.try-svg .hp-i { fill: #e57f93; stroke: #86203a; stroke-width: 1.2; }
+.try-svg .hp-c { fill: none; stroke: var(--ember); stroke-width: 1.6; stroke-linecap: round; }

@@ -9,11 +9,13 @@ function goToPrayer(id) {
 function showPrayer(id) {
   if (!listNow.includes(id)) listNow = prayersIn(catsOf(prayerById(id))[0]).map(p => p.id);
   reading = id;
+  forgetIfFinished();
   state.recent = [id, ...state.recent.filter(x => x !== id)].slice(0, 12);
   save();
   drawPrayer();
   show('prayOverlay');
   $('praySheet').scrollTop = 0;
+  resumeBeads();
   $('praySheet').focus({ preventScroll: true });
   document.body.classList.add('reading');
   keepAwake(true);
