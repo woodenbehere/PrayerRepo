@@ -13,7 +13,7 @@ function homeHtml() {
     why = Object.fromEntries(now.map(x => [x.id, x.why])),
     favs = favorites(),
     recent = byIds(state.recent).slice(0, 5);
-  return `<div class="main"><div class="col">
+  return `${backupNoteHtml()}<div class="main"><div class="col">
     <section class="card"><h2>For This Hour</h2>${prayerList(byIds(now.map(x => x.id)), why)}</section>
     <section class="card"><h2>Favorites</h2>${favs.length ? prayerList(favs) : '<p class="empty">Tap the star beside any prayer to keep it here.</p>'}</section>
     ${recent.length ? `<section class="card"><h2>Recently Opened</h2>${prayerList(recent)}</section>` : ''}
@@ -45,6 +45,7 @@ function drawView() {
   const q = $('search').value.trim();
   $('view').innerHTML = q ? searchHtml(q) : view === 'home' ? homeHtml() : categoryHtml(view);
   $('searchClear').hidden = !$('search').value;
+  wireBackupNote();
   const add = $('addPrayer');
   if (add) add.onclick = () => openForm(null);
 }

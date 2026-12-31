@@ -3,6 +3,10 @@
   "caption": "Home on a first visit (iPhone, dark)",
   "files": []
  },
+ "390-dark-10-backup-reminder": {
+  "caption": "The backup reminder, after adding three prayers (iPhone, dark)",
+  "files": []
+ },
  "390-dark-2-category": {
   "caption": "Protection & Deliverance, opened from its tile (iPhone, dark)",
   "files": []
@@ -39,6 +43,12 @@
   "caption": "Home on a first visit (iPhone, light)",
   "files": [
    "src/css/0030"
+  ]
+ },
+ "390-light-10-backup-reminder": {
+  "caption": "The backup reminder, after adding three prayers (iPhone, light)",
+  "files": [
+   "app/0815"
   ]
  },
  "390-light-2-category": {
@@ -95,6 +105,10 @@
  },
  "884-light-1-home": {
   "caption": "Home on a first visit (Samsung unfolded)",
+  "files": []
+ },
+ "884-light-10-backup-reminder": {
+  "caption": "The backup reminder, after adding three prayers (Samsung unfolded)",
   "files": []
  },
  "884-light-2-category": {

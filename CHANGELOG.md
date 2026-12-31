@@ -1,5 +1,10 @@
 # Changelog
 
+## v2 (30 December 2026)
+
+- The Angelic Trisagion, the Trinitarians' devotion to the Holy Trinity, in English and Latin, in Rosary & Chaplets.
+- A gentle reminder at the top of the home screen when prayers you added or changed aren't in a backup: once there are three, or after a week. **Later** puts it off for a week.
+
 ## v1 (28 December 2026)
 
 First version.

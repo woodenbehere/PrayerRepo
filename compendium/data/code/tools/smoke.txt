@@ -255,6 +255,7 @@ for (const width of [344, 390, 884])
       await find('Therese labouré', undefined);
       await find('curses', 'breaking-curses');
       await find('hail mary', 'hail-mary');
+      await find('trisagion', 'angelic-trisagion');
       await find('safe journey', 'for-travelers');
       await shot('6-search');
       await tap('[data-open]');
@@ -320,6 +321,53 @@ for (const width of [344, 390, 884])
       await is('a wrong file was accepted', () => /isn’t a Prayer/.test(document.querySelector('.toast').textContent));
       await restore(saved);
       await is('not restored', () => state.mine.length === 1 && Object.keys(state.fav).length >= 1);
+    });
+    await step('the backup reminder', async () => {
+      const add = (n, days) =>
+        pg.evaluate(
+          ([n, days]) => {
+            for (let i = 0; i < n; i++) {
+              const at = Date.now() - days * 864e5;
+              state.mine.push({
+                id: `my-t${state.mine.length}`,
+                cat: 'mine',
+                title: 'Sample ' + i,
+                en: 'Words',
+                from: '',
+                at,
+              });
+            }
+            save();
+            drawView();
+          },
+          [n, days]
+        );
+      await open('#/');
+      await is('it nags about a prayer that came from a backup', () => !$('backupNote'));
+      await add(2, 0);
+      await is('two new prayers are too soon', () => !$('backupNote'));
+      await add(1, 0);
+      await is('three prayers not backed up did not show it', () => /^3 prayers/.test($('backupNote').textContent));
+      await shot('10-backup-reminder');
+      await tap('#backupLater');
+      await is('Later did not hide it', () => !$('backupNote') && backupInfo().snooze > Date.now() + 6 * 864e5);
+      await pg.evaluate(() => {
+        setBackupInfo({ ...backupInfo(), snooze: 0 });
+        drawView();
+      });
+      const [file] = await Promise.all([pg.waitForEvent('download'), tap('#backupNow')]);
+      if (!/^prayer-repository-backup-.*json$/.test(file.suggestedFilename()))
+        throw new Error('no backup file was saved');
+      await is('it was still there after a backup', () => !$('backupNote'));
+      await add(1, 8);
+      await is('one prayer a week without a backup did not show it', () =>
+        /^A prayer/.test($('backupNote').textContent)
+      );
+      await pg.evaluate(() => {
+        state.mine = state.mine.filter(p => !p.id.startsWith('my-t'));
+        save();
+        drawView();
+      });
     });
     await step('Escape closes only what is on top', async () => {
       await open('#/p/memorare');

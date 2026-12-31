@@ -44,7 +44,7 @@ The Angelus in Latin must bring in the Hail Mary in Latin too; three presses of 
 The star in the sheet and the star in a row must agree.
 
 @@ "await step('search'"
-Six searches, each with the prayer that must come first (or none). Then: open a result, go back, and the results must still be there.
+Seven searches, each with the prayer that must come first (or none). Then: open a result, go back, and the results must still be there.
 
 @@ "await step('add a prayer of my own'"
 An empty form can't be saved; closing with unsaved words asks first; HTML typed in a name shows as plain text; the prayer appears in its category; and an edit shows at once.
@@ -54,6 +54,9 @@ Reloads the page on that prayer's address: it must open again.
 
 @@ "await step('delete it, then bring it back"
 Deleting asks first. A file that isn't a backup must be refused, and the real one must bring the prayer back.
+
+@@ "await step('the backup reminder'"
+A prayer restored from a backup must not bring up the reminder, nor two new ones; three must. **Later** must hide it, **Save a backup** must really hand over a file and clear it, and one prayer added eight days ago must bring it back. The sample prayers are then removed.
 
 @@ "await step('Escape closes only what is on top'"
 Then a last picture of the home screen after use. Any problem at all fails the test and lists them.

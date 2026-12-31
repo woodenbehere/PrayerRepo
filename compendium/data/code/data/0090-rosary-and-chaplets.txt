@@ -173,6 +173,83 @@ R. That we may be made worthy of the promises of Christ.
 Let us pray. Lord Jesus, we now implore, both for the present and for the hour of our death, the intercession of the most Blessed Virgin Mary, Thy Mother, whose holy soul was pierced at the time of Thy Passion by a sword of grief. Grant us this favor, O Saviour of the world, who livest and reignest with the Father and the Holy Spirit, for ever and ever. Amen.`,
   },
   {
+    id: 'angelic-trisagion',
+    cat: 'rosary',
+    title: 'The Angelic Trisagion',
+    aka: 'Trisagium Angelicum, Holy Trinity, Blessed Trinity, Trinitarians, Thrice Holy, Holy God Holy Strong One, Trinity Sunday',
+    from: 'Traditional devotion of the Trinitarian Order; the closing prayer is the collect of Trinity Sunday',
+    en: `# To begin
+@sign-of-the-cross
+
+V. Lord, open my lips.
+R. And my mouth shall declare Thy praise.
+V. O God, come to my assistance.
+R. O Lord, make haste to help me.
+
+@glory-be
+
+# The decade
+[Pray this whole part three times: in honor of the Father, then of the Son, then of the Holy Spirit.]
+
+Holy God, Holy Strong One, Holy Immortal One, have mercy on us.
+
+@our-father
+
+[Nine times:]
+
+V. To Thee, O Blessed Trinity, be praise, and honor, and thanksgiving, for ever and ever!
+R. Holy, holy, holy Lord, God of hosts. Heaven and earth are filled with Thy glory.
+
+[Then once:]
+
+@glory-be
+
+# To finish
+God the Father unbegotten, only-begotten Son, and Holy Spirit, the Comforter; holy and undivided Trinity, with all our hearts we acknowledge Thee: Glory to Thee for ever.
+
+V. Let us bless the Father, and the Son, with the Holy Spirit.
+R. Let us praise and exalt Him above all for ever.
+
+Let us pray. Almighty and everlasting God, who hast given to Thy servants, in the confession of the true faith, to acknowledge the glory of the eternal Trinity, and in the power of Thy majesty to adore the Unity: grant, we beseech Thee, that by steadfastness in this same faith we may ever be guarded against all adversity. Through Christ our Lord. Amen.
+
+Set us free, save us, give us life, O Blessed Trinity!`,
+    la: `# To begin
+@sign-of-the-cross
+
+V. Domine, labia mea aperies.
+R. Et os meum annuntiabit laudem tuam.
+V. Deus, in adiutorium meum intende.
+R. Domine, ad adiuvandum me festina.
+
+@glory-be
+
+# The decade
+[Pray this whole part three times: in honor of the Father, then of the Son, then of the Holy Spirit.]
+
+Sanctus Deus, Sanctus fortis, Sanctus immortalis, miserere nobis.
+
+@our-father
+
+[Nine times:]
+
+V. Tibi laus, tibi gloria, tibi gratiarum actio in saecula sempiterna, O Beata Trinitas.
+R. Sanctus, sanctus, sanctus Dominus Deus exercituum: pleni sunt caeli et terra gloria tua.
+
+[Then once:]
+
+@glory-be
+
+# To finish
+Te Deum Patrem ingenitum, te Filium unigenitum, te Spiritum Sanctum Paraclitum, sanctam et individuam Trinitatem, toto corde et ore confitemur, laudamus atque benedicimus: tibi gloria in saecula.
+
+V. Benedicamus Patrem, et Filium, cum Sancto Spiritu.
+R. Laudemus et superexaltemus eum in saecula.
+
+Oremus. Omnipotens sempiterne Deus, qui dedisti famulis tuis, in confessione verae fidei, aeternae Trinitatis gloriam agnoscere, et in potentia maiestatis adorare Unitatem: quaesumus, ut, eiusdem fidei firmitate, ab omnibus semper muniamur adversis. Per Christum Dominum nostrum. Amen.
+
+Libera nos, salva nos, vivifica nos, O Beata Trinitas!`,
+  },
+  {
     id: 'stations-of-the-cross',
     cat: 'rosary jesus',
     title: 'The Way of the Cross',

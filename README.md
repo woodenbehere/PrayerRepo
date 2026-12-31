@@ -1,6 +1,6 @@
 # Prayer Repository
 
-Catholic prayers for every need, in one place: search them by name, need or words, keep favorites, and add your own. 186 prayers in 15 categories, 84 of them in Latin as well. “For this hour” suggests prayers for the time of day, the weekday and the season of the Church. In a prayer, swipe (or tap Next, or press ✕ on a game controller) to go on to the next in the list. Everything stays on the phone. It works offline and installs to the home screen.
+Catholic prayers for every need, in one place: search them by name, need or words, keep favorites, and add your own. 187 prayers in 15 categories, 85 of them in Latin as well. “For this hour” suggests prayers for the time of day, the weekday and the season of the Church. In a prayer, swipe (or tap Next, or press ✕ on a game controller) to go on to the next in the list. Everything stays on the phone. It works offline and installs to the home screen.
 
 Use it: https://woodenbehere.github.io/PrayerRepo/
 

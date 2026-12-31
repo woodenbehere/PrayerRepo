@@ -11,6 +11,8 @@ $('exportBtn').onclick = () => {
     URL.revokeObjectURL(a.href);
     a.remove();
   }, 500);
+  markBackedUp(state.mine);
+  drawView(); // the reminder, if it was showing, has done its job
   toast('Backup saved to your downloads');
 };
 // Restoring adds to what’s here and never removes anything. Where both have the same prayer, the newer wording wins.
@@ -34,7 +36,9 @@ $('importFile').onchange = async e => {
   try {
     const d = JSON.parse(await f.text());
     if (!d || !Array.isArray(d.mine) || !d.fav) throw new Error('not a backup');
-    state = mergeBackup(state, cleanState(d));
+    const b = cleanState(d);
+    state = mergeBackup(state, b);
+    markBackedUp(b.mine);
     plainText.clear();
     toast(save() ? 'Backup restored' : 'Restored, but this phone wouldn’t save it');
     drawView();

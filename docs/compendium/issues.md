@@ -5,11 +5,6 @@ Many prayers in *Marriage, Family & Home*, *In Time of Need* and elsewhere were 
 
 **Fix:** have someone read them, starting with [[data/0110-home-prayers.js]] and [[data/0130-protection-prayers.js]].
 
-## [medium] [Data safety] Nothing reminds you to back up
-Your own prayers are kept on one phone only ([[saved-data]]). The sister apps show a gentle reminder when it's been a while; this one doesn't.
-
-**Fix:** copy the reminder from On My Knees, shown once there are three or more prayers in My Prayers.
-
 ## [low] [Prayers] Fewer than half have Latin
 Some prayers whose original is Latin are in English only: among them the acts of faith, hope and charity, *Pierce My Soul*, and most of the litanies.
 
